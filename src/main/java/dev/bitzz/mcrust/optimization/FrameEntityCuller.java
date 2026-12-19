@@ -22,7 +22,7 @@ import java.util.List;
 /**
  * Per-frame native batched entity culling pre-pass.
  *
- * <p>Vanilla 26.3 culls each entity one at a time inside
+ * <p>Vanilla 26.4 culls each entity one at a time inside
  * {@code LevelExtractor.extractVisibleEntities}, which means the SIMD batched
  * culling engine never gets a chance to work on the whole entity set at once.
  * This class collects every renderable entity of the frame, replicates the

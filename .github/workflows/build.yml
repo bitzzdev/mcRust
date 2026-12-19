@@ -42,7 +42,7 @@ jobs:
           if-no-files-found: error
 
   build-mod:
-    name: Build Fabric Mod (Minecraft 26.3)
+    name: Build Fabric Mod (Minecraft 26.4)
     needs: build-native
     runs-on: ubuntu-latest
     steps:

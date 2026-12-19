@@ -3,7 +3,7 @@
   "id": "mcrust-engine",
   "version": "${version}",
   "name": "mcRust Engine",
-  "description": "mcRust native Rust optimization engine - Project Panama FFM bridge, SIMD chunk meshing, batched entity culling for Minecraft 26.3",
+  "description": "mcRust native Rust optimization engine - Project Panama FFM bridge, SIMD chunk meshing, batched entity culling for Minecraft 26.4",
   "authors": ["Dev Borah"],
   "contact": {
     "sources": "https://github.com/bitzzzdev/mcRust",
@@ -13,14 +13,15 @@
   "icon": "assets/mcrust/icon.png",
   "environment": "*",
   "entrypoints": {
+    "client": ["dev.bitzz.pacing.RenderOptions"],
     "main": [
       "dev.bitzz.mcrustengine.CoreInitializer"
     ]
   },
-  "mixins": ["mcrust.mixins.json"],
+  "mixins": ["mcrust.mixins.json", "mcrust.pacing.mixins.json"],
   "depends": {
     "fabricloader": ">=0.20.1",
-    "minecraft": ">=26.3",
+    "minecraft": "~26.4",
     "java": ">=25",
     "fabric-api": "*"
   }

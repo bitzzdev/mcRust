@@ -3,7 +3,7 @@
   "id": "mcrust-tester",
   "version": "${version}",
   "name": "mcRust Tester",
-  "description": "mcRust benchmarking mod - per-tick FPS testing with optimization toggles for Minecraft 26.3",
+  "description": "mcRust benchmarking mod - per-tick FPS testing with optimization toggles for Minecraft 26.4",
   "authors": ["Dev Borah"],
   "contact": {
     "sources": "https://github.com/bitzzzdev/mcRust",
@@ -19,7 +19,7 @@
   },
   "depends": {
     "fabricloader": ">=0.20.1",
-    "minecraft": ">=26.3",
+    "minecraft": "~26.4",
     "java": ">=25",
     "fabric-api": "*"
   }

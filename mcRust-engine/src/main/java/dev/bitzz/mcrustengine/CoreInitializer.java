@@ -13,7 +13,7 @@ public class CoreInitializer implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        LOGGER.info("Initializing {} for Minecraft 26.3", MOD_NAME);
+        LOGGER.info("Initializing {} for Minecraft 26.4", MOD_NAME);
 
         boolean loaded = NativeLoader.loadLibrary();
         if (loaded) {

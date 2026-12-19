@@ -91,7 +91,7 @@ export PATH="$JAVA_HOME/bin:$PATH"
 FABRIC_LOADER=$(find ~/.gradle/caches -name "*fabric-loader-*.jar" | head -n 1)
 SLF4J=$(find ~/.gradle/caches -name "*slf4j-api-*.jar" | head -n 1)
 
-javac --enable-preview --release 25 -cp "$FABRIC_LOADER:$SLF4J:build/libs/mcRust-0.1.0.jar" -d /tmp/mcrust-bin \
+javac --enable-preview --release 25 -cp "$FABRIC_LOADER:$SLF4J:build/libs/mcRust-0.2.0.jar" -d /tmp/mcrust-bin \
   src/test/java/dev/bitzz/mcrust/benchmark/BenchmarkRunner.java
 
 java --enable-preview --enable-native-access=ALL-UNNAMED \

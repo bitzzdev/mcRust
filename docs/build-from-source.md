@@ -44,8 +44,8 @@ This produces both JAR files:
 
 | JAR | Location | Purpose |
 |---|---|---|
-| `mcRust-engine-0.1.0.jar` | `mcRust-engine/build/libs/` | Native engine: Panama FFM bridge, SIMD chunk meshing, batched entity culling |
-| `mcRust-tester-0.1.0.jar` | `mcRust-tester/build/libs/` | Benchmark client: `/mcrust benchmark` commands |
+| `mcRust-engine-0.2.0.jar` | `mcRust-engine/build/libs/` | Native engine: Panama FFM bridge, SIMD chunk meshing, batched entity culling |
+| `mcRust-tester-0.2.0.jar` | `mcRust-tester/build/libs/` | Benchmark client: `/mcrust benchmark` commands |
 
 Install both for full functionality, or install only `mcRust-engine` if you just want native optimizations without the benchmark command.
 

@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.bitzz.pacing.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["MinecraftMixin", "DebugEntryFpsMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

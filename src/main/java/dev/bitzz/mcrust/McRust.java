@@ -14,10 +14,10 @@ public class McRust implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        LOGGER.info("Initializing {} for Minecraft 26.3", MOD_NAME);
+        LOGGER.info("Initializing {} for Minecraft 26.4", MOD_NAME);
 
         // Register leaf block ids so the native mesher can cull faces between
-        // leaf blocks. These ids must match Minecraft 26.3's block registry;
+        // leaf blocks. These ids must match Minecraft 26.4's block registry;
         // look them up via BuiltInRegistries.BLOCK and register here, e.g.:
         //   ChunkMesherBridge.registerLeafBlockId((byte) BuiltInRegistries.BLOCK.getId(Blocks.OAK_LEAVES));
         // Until the correct ids are registered, the leaf mask is empty and leaf

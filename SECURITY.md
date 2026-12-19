@@ -6,8 +6,8 @@ mcRust is actively maintained for the current stable release of Minecraft: Java 
 
 | Version | Minecraft Target | Supported          |
 | ------- | ---------------- | ------------------ |
-| 0.1.x   | 26.3             | Yes                |
-| < 0.1.0 | None             | No                 |
+| 0.2.x   | 26.4             | Yes                |
+| < 0.2.0 | None             | No                 |
 
 ## Reporting a Vulnerability
 

@@ -7,7 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-19
+
 ### Added
+- Use `/mcrust renderfps <1-1000|auto|off>` to control rendering independently of the client loop.
+- Minecraft 26.4 support for the combined mod, standalone engine, and tester.
+- Refresh-aware rendering during uncapped gameplay and a separate F3 loop FPS counter.
 - Native batched entity culling pre-pass wired into the Minecraft 26.3 entity extraction loop: all renderable entity culling boxes are tested in one native SIMD batch call per frame instead of one scalar test per entity.
 - `LevelExtractorMixin` and `EntityRendererInvoker` mixins that replicate the exact vanilla culling box and partial tick per entity, so a native "outside" verdict can only skip work vanilla would also reject.
 - Integration design documentation in `docs/architecture/native-entity-culling.md`.

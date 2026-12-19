@@ -1,10 +1,28 @@
 # mcRust
 
-mcRust is a native-accelerated Fabric performance mod for Minecraft: Java Edition 26.3 (Wilderness Bound). It offloads heavy chunk meshing and entity frustum culling from the Java Virtual Machine to native Rust using Java 25 Project Panama (Foreign Function & Memory API).
+mcRust is a native-accelerated Fabric performance mod for Minecraft: Java Edition 26.4. It offloads heavy chunk meshing and entity frustum culling from the Java Virtual Machine to native Rust using Java 25 Project Panama (Foreign Function & Memory API).
 
 mcRust brings native execution speeds to the standard Fabric modding ecosystem without requiring an external launcher or standalone client.
 
 ---
+
+## Monitor refresh pacing
+
+Set **Max Framerate** to **Unlimited** and turn **VSync** off. During focused gameplay, mcRust skips rendering between refresh deadlines while the client continues processing events, mouse movement, and scheduled ticks. It checks the active display mode once a second. Menus, background windows, unknown refresh rates in auto mode, and explicit frame limits use vanilla rendering.
+
+Run `/mcrust renderfps` to check the saved setting.
+
+| Command | Effect |
+| --- | --- |
+| `/mcrust renderfps 60` | Render at up to 60 FPS or the active refresh rate, whichever is lower. Accepts 1–1000. |
+| `/mcrust renderfps auto` | Follow the active monitor (default). |
+| `/mcrust renderfps off` | Restore vanilla rendering. |
+
+Changes apply immediately and persist in `config/mcrust/renderfps.txt`. A numeric limit still works if Minecraft cannot detect the display mode. Minecraft 26.4 uses the main render target for presentation even without shader packs. The legacy `fboEnable` setting has no effect.
+
+The F3 FPS entry shows **loop FPS** alongside vanilla rendered FPS. A 144 Hz display can show 144 rendered FPS and 500 loop FPS. The second number counts client loop iterations, including those that skip rendering. It does not measure GPU throughput or change game tick speed. Benchmarks still use rendered FPS.
+
+The uncapped loop can increase CPU usage. Use a manual frame limit or VSync to disable pacing.
 
 ## Two Separate Mod JARs
 
@@ -12,8 +30,8 @@ mcRust ships as two independent Fabric mods:
 
 | JAR | Purpose |
 |---|---|
-| `mcRust-engine-0.1.0.jar` | Native engine: Panama FFM bridge, SIMD chunk meshing, batched entity culling, frustum culling mixins |
-| `mcRust-tester-0.1.0.jar` | Benchmark client: `/mcrust benchmark` commands for timed FPS testing with per-tick sampling |
+| `mcRust-engine-0.2.0.jar` | Native engine: Panama FFM bridge, SIMD chunk meshing, batched entity culling, frustum culling mixins |
+| `mcRust-tester-0.2.0.jar` | Benchmark client: `/mcrust benchmark` commands for timed FPS testing with per-tick sampling |
 
 Install both for full functionality, or install only `mcRust-engine` if you just want native optimizations without the benchmark command.
 
