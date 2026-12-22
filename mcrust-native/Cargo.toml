@@ -1,6 +1,6 @@
 [package]
 name = "mcrust-native"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 authors = ["Dev Borah <bitzzdev@gmail.com>"]
 description = "High-performance native Rust core for mcRust Minecraft 26.4 optimization mod"

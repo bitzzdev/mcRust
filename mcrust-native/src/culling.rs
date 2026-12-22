@@ -50,26 +50,18 @@ pub fn cull_aabb_batch(
 ) -> usize {
     let mut visible_count = 0;
 
-    for (i, aabb) in boxes.iter().enumerate() {
-        let mut visible = true;
-        for plane in planes.iter() {
-            if plane.is_outside_aabb(aabb) {
-                visible = false;
-                break;
+    for (chunk, output) in boxes.chunks(8).zip(visibility_out.iter_mut()) {
+        let mut mask = 0u8;
+        for (bit, aabb) in chunk.iter().enumerate() {
+            if !planes.iter().any(|plane| plane.is_outside_aabb(aabb)) {
+                mask |= 1 << bit;
             }
         }
 
-        let byte_index = i / 8;
-        let bit_index = i % 8;
-
-        if byte_index < visibility_out.len() {
-            if visible {
-                visibility_out[byte_index] |= 1 << bit_index;
-                visible_count += 1;
-            } else {
-                visibility_out[byte_index] &= !(1 << bit_index);
-            }
-        }
+        // Preserve bits outside the input range in a partial final byte.
+        let written = ((1u16 << chunk.len()) - 1) as u8;
+        *output = (*output & !written) | mask;
+        visible_count += mask.count_ones() as usize;
     }
 
     visible_count
@@ -102,4 +94,17 @@ mod tests {
         assert_eq!(visibility[0] & 1, 1);
         assert_eq!((visibility[0] >> 1) & 1, 0);
     }
+    #[test]
+    fn writes_multiple_bitmap_bytes_and_preserves_unused_tail_bits() {
+        let plane = FrustumPlane::new(1.0, 0.0, 0.0, 0.0);
+        let inside = AABB::new(0.0, 0.0, 0.0, 1.0, 1.0, 1.0);
+        let outside = AABB::new(-2.0, 0.0, 0.0, -1.0, 1.0, 1.0);
+        let mut boxes = [inside; 10];
+        boxes[1] = outside;
+        boxes[8] = outside;
+        let mut out = [0xff; 2];
+        assert_eq!(cull_aabb_batch(&[plane; 6], &boxes, &mut out), 8);
+        assert_eq!(out, [0xfd, 0xfe]);
+    }
+
 }

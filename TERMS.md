@@ -8,27 +8,13 @@ Please read these Terms of Service ("Terms") carefully before using the mcRust s
 
 By downloading, installing, compiling, or using the Software, you agree to be bound by these Terms and the project [LICENSE](LICENSE). If you do not agree to these Terms, do not use or distribute the Software.
 
-## 2. Permitted Use
+## 2. Use and Distribution
 
-### 2.1 Personal and Private Use
-You are granted a non-exclusive, non-transferable right to run, inspect, and modify the Software for private, personal, educational, and internal development purposes.
+Private use, public distribution, and attribution are governed by the [Dev Personal Public License 1.0](LICENSE).
 
-### 2.2 Public Forks and Modifications
-You may publish public forks or modified versions of the Software provided that:
-- Prominent attribution is maintained in the repository README and any associated public documentation: "Based on mcRust by Dev Borah (https://github.com/bitzzzdev/mcRust)".
-- The original copyright and license notice are retained.
-- The repository does not violate the commercial restrictions outlined below.
+## 3. Commercial Use
 
-## 3. Commercial Use Restrictions
-
-Commercial use of the Software is strictly prohibited without prior written authorization from the copyright holder (Dev Borah).
-
-Commercial use includes:
-- Deploying the Software or its native optimizations on monetized or commercial Minecraft multiplayer servers.
-- Including the Software in commercial launchers, paid modpacks, or subscription services.
-- Redistributing derivative works under commercial terms.
-
-Commercial licensing inquiries and permission requests must be sent to bitzzdev@gmail.com or bitzzzdev@gmail.com. Dev Borah reserves the right to charge one-time or periodic licensing fees.
+Commercial use requires a separate paid commercial license as described in the [project license](LICENSE). [Licensor website](https://bitz.is-a.dev/)
 
 ## 4. Third-Party Software and Parity
 

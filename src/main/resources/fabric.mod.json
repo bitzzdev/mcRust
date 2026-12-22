@@ -11,7 +11,7 @@
     "sources": "https://github.com/bitzzzdev/mcRust",
     "email": "bitzzdev@gmail.com"
   },
-  "license": "Custom",
+  "license": "LicenseRef-DPPL-1.0",
   "icon": "assets/mcrust/icon.png",
   "environment": "*",
   "entrypoints": {

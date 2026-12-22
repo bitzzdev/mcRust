@@ -1,6 +1,6 @@
 # mcRust
 
-mcRust is a native-accelerated Fabric performance mod for Minecraft: Java Edition 26.4. It offloads heavy chunk meshing and entity frustum culling from the Java Virtual Machine to native Rust using Java 25 Project Panama (Foreign Function & Memory API).
+mcRust is a native-accelerated Fabric performance mod for Minecraft: Java Edition 26.4. It uses Java 25 Project Panama (Foreign Function & Memory API) to run a batched entity frustum culling pre-pass in Rust.
 
 mcRust brings native execution speeds to the standard Fabric modding ecosystem without requiring an external launcher or standalone client.
 
@@ -10,8 +10,8 @@ mcRust brings native execution speeds to the standard Fabric modding ecosystem w
 
 Set **Max Framerate** to **Unlimited** and turn **VSync** off. During focused gameplay, mcRust skips rendering between refresh deadlines while the client continues processing events, mouse movement, and scheduled ticks. It checks the active display mode once a second. Menus, background windows, unknown refresh rates in auto mode, and explicit frame limits use vanilla rendering.
 
-Run `/mcrust renderfps` to check the saved setting.
-With Mod Menu installed, open Mods, select mcRust or mcRust Engine, and choose Configure to edit the same render limit.
+Open **Options → mcRust Settings** to configure rendering and culling. Run `/mcrust renderfps` to check the saved render limit.
+With Mod Menu installed, open Mods, select mcRust or mcRust Engine, and choose Configure to edit the same settings.
 
 | Command | Effect |
 | --- | --- |
@@ -19,11 +19,19 @@ With Mod Menu installed, open Mods, select mcRust or mcRust Engine, and choose C
 | `/mcrust renderfps auto` | Follow the active monitor (default). |
 | `/mcrust renderfps off` | Restore vanilla rendering. |
 
-Changes apply immediately and persist in `config/mcrust/renderfps.txt`. A numeric limit still works if Minecraft cannot detect the display mode. Minecraft 26.4 uses the main render target for presentation even without shader packs. The legacy `fboEnable` setting has no effect.
+Changes apply immediately and persist in `config/mcrust/client.properties`. An existing `renderfps.txt` is read on first use. A numeric limit still works if Minecraft cannot detect the display mode. Minecraft 26.4 uses the main render target for presentation even without shader packs. The legacy `fboEnable` setting has no effect.
 
-The F3 FPS entry shows **loop FPS** alongside vanilla rendered FPS. A 144 Hz display can show 144 rendered FPS and 500 loop FPS. The second number counts client loop iterations, including those that skip rendering. It does not measure GPU throughput or change game tick speed. Benchmarks still use rendered FPS.
+The F3 FPS entry leads with **loop FPS** while pacing is active and shows rendered FPS alongside it. Loop FPS counts client-loop iterations, including iterations that skip rendering. Benchmarks continue to measure rendered frames.
 
 The uncapped loop can increase CPU usage. Use a manual frame limit or VSync to disable pacing.
+
+## Rendering optimizations
+
+- **Rust entity culling** controls the batched frustum pre-pass. Vanilla handles the remaining visibility checks and serves as the fallback when the native library is unavailable.
+- **Experimental chunk mesher** is covered by Rust and Java bridge tests. Minecraft still uses its regular terrain mesh builder.
+- **Entity shadow distance** limits vanilla entity shadows to 4–16 blocks. The default of 16 preserves vanilla behavior. Near shadows, terrain textures, and entity models keep their existing quality. Minecraft's own Mipmap Levels setting remains in Video Settings.
+
+Install either the combined JAR or the standalone engine. The benchmark tester is optional alongside the standalone engine.
 
 ## Two Separate Mod JARs
 
@@ -31,8 +39,8 @@ mcRust ships as two independent Fabric mods:
 
 | JAR | Purpose |
 |---|---|
-| `mcRust-engine-0.2.0.jar` | Native engine: Panama FFM bridge, SIMD chunk meshing, batched entity culling, frustum culling mixins |
-| `mcRust-tester-0.2.0.jar` | Benchmark client: `/mcrust benchmark` commands for timed FPS testing with per-tick sampling |
+| `mcRust-engine-0.3.0.jar` | Native engine: Panama FFM bridge, batched entity culling, rendering settings |
+| `mcRust-tester-0.3.0.jar` | Benchmark client: `/mcrust benchmark` commands for timed FPS testing with per-tick sampling |
 
 Install both for full functionality, or install only `mcRust-engine` if you just want native optimizations without the benchmark command.
 
@@ -111,8 +119,6 @@ This project supports automated builds via GitHub Actions (`.github/workflows/bu
 For local build instructions, see **[docs/build-from-source.md](docs/build-from-source.md)**.
 ## License and Attribution
 
-Distributed under the mcRust Source-Available and Commercial License. See [LICENSE](LICENSE) for details.
+Distributed under the [Dev Personal Public License 1.0 (DPPL-1.0)](LICENSE). The license covers private use, public attribution and redistribution, and separate paid licensing for commercial use. [Published license](https://bitz.is-a.dev/licensepublic)
 
-- **Private & Internal Use**: Permitted free of charge for personal and non-commercial development.
-- **Public Modifications**: Any public repository or public distribution must provide prominent attribution to Dev Borah (`bitzzzdev`) in the repository README and documentation.
-- **Commercial Use**: Requires prior written permission. Contact `bitzzdev@gmail.com` or `bitzzzdev@gmail.com` for commercial licensing terms.
+Originally developed by Dev Borah (bitzzdev). [Official website](https://bitz.is-a.dev/)

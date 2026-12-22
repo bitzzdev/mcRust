@@ -29,6 +29,17 @@ class FramePacerTest {
     }
 
     @Test
+    void aManualRenderCapDoesNotCapTheMeasuredLoopRate() {
+        int renders = 0;
+        float target = FramePacer.target(144, 60);
+        for (long iteration = 0; iteration < 480; iteration++) {
+            if (clock.shouldRender(iteration * 1_000_000_000L / 120, target)) renders++;
+        }
+        assertEquals(240, renders, 1);
+        assertEquals(120, clock.loopFps());
+    }
+
+    @Test
     void changesMonitorAndDiscardsMissedFrames() {
         assertTrue(clock.shouldRender(0, 60));
         assertFalse(clock.shouldRender(1, 60));

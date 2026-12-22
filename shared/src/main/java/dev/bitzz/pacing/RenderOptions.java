@@ -11,12 +11,24 @@ import org.slf4j.LoggerFactory;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Properties;
 
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.*;
 
 public final class RenderOptions implements ClientModInitializer {
-    private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("mcrust/renderfps.txt");
+    private static final Path DIRECTORY = FabricLoader.getInstance().getConfigDir().resolve("mcrust");
+    private static final Path FILE = DIRECTORY.resolve("client.properties");
     private static int limit;
+    private static int shadowDistance = 16;
+    private static boolean culling = true;
+
+    public static boolean culling() {
+        return culling;
+    }
+
+    public static int shadowDistance() {
+        return shadowDistance;
+    }
 
     public static int limit() {
         return limit;
@@ -25,9 +37,22 @@ public final class RenderOptions implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         try {
-            if (Files.exists(FILE)) limit = parse(Files.readString(FILE).trim());
+            if (Files.exists(FILE)) {
+                Properties values = new Properties();
+                try (var reader = Files.newBufferedReader(FILE)) {
+                    values.load(reader);
+                }
+                int parsedLimit = parse(values.getProperty("renderFps", "auto"));
+                int parsedDistance = parseShadowDistance(values.getProperty("shadowDistance", "16"));
+                limit = parsedLimit;
+                shadowDistance = parsedDistance;
+                culling = Boolean.parseBoolean(values.getProperty("nativeCulling", "true"));
+            } else {
+                Path legacy = DIRECTORY.resolve("renderfps.txt");
+                if (Files.exists(legacy)) limit = parse(Files.readString(legacy).trim());
+            }
         } catch (IOException | IllegalArgumentException e) {
-            LoggerFactory.getLogger("mcrust").warn("Invalid render limit, using monitor refresh", e);
+            LoggerFactory.getLogger("mcrust").warn("Could not load mcRust client settings", e);
         }
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, context) ->
             dispatcher.register(literal("mcrust").then(literal("renderfps")
@@ -57,10 +82,35 @@ public final class RenderOptions implements ClientModInitializer {
     }
 
     static void setLimit(String value) throws IOException {
+        saveSettings(value, Integer.toString(shadowDistance), culling);
+    }
+
+    private static int parseShadowDistance(String value) {
+        int blocks = Integer.parseInt(value);
+        if (blocks < 4 || blocks > 16) throw new IllegalArgumentException("Shadow distance must be 4–16 blocks.");
+        return blocks;
+    }
+
+    static void saveSettings(String value, String distance, boolean useCulling) throws IOException {
         int parsed = parse(value);
-        Files.createDirectories(FILE.getParent());
-        Files.writeString(FILE, value);
+        int blocks = parseShadowDistance(distance);
+        Properties values = new Properties();
+        values.setProperty("renderFps", value);
+        values.setProperty("shadowDistance", Integer.toString(blocks));
+        values.setProperty("nativeCulling", Boolean.toString(useCulling));
+        Files.createDirectories(DIRECTORY);
+        Path temporary = Files.createTempFile(DIRECTORY, "client", ".tmp");
+        try {
+            try (var writer = Files.newBufferedWriter(temporary)) {
+                values.store(writer, "mcRust client settings");
+            }
+            Files.move(temporary, FILE, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        } finally {
+            Files.deleteIfExists(temporary);
+        }
         limit = parsed;
+        shadowDistance = blocks;
+        culling = useCulling;
     }
 
     static String configuredValue() {

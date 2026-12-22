@@ -7,8 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0]
+
 ### Added
-- Optional Mod Menu configuration screen for the render FPS limit.
+- Open mcRust settings from Minecraft's Options screen or Mod Menu.
+- Configure Rust entity culling and the distance at which entity shadows are drawn.
+
+### Changed
+- Show measured client-loop FPS first in the F3 FPS entry when render pacing is active.
+- Pack visibility bits in the Rust culling batch one byte at a time.
+- Adopt the Dev Personal Public License 1.0.
 
 ### Fixed
 - Use a string for the contact email so Fabric Loader can discover all mcRust variants.

@@ -34,20 +34,27 @@ mkdir -p src/main/resources/natives/macos-x86_64
 cp mcrust-native/target/release/libmcrust_native.dylib src/main/resources/natives/macos-x86_64/
 ```
 
-## Step 3: Build Both Mod JARs
+## Step 3: Build the Mod JARs
 
 ```bash
 ./gradlew build
 ```
 
-This produces both JAR files:
+The build produces these JARs.
 
 | JAR | Location | Purpose |
 |---|---|---|
-| `mcRust-engine-0.2.0.jar` | `mcRust-engine/build/libs/` | Native engine: Panama FFM bridge, SIMD chunk meshing, batched entity culling |
-| `mcRust-tester-0.2.0.jar` | `mcRust-tester/build/libs/` | Benchmark client: `/mcrust benchmark` commands |
+| `mcRust-0.3.0.jar` | `build/libs/` | Combined engine and benchmark client |
+| `mcRust-engine-0.3.0.jar` | `mcRust-engine/build/libs/` | Native engine: Panama FFM bridge, batched entity culling, rendering settings |
+| `mcRust-tester-0.3.0.jar` | `mcRust-tester/build/libs/` | Benchmark client: `/mcrust benchmark` commands |
 
-Install both for full functionality, or install only `mcRust-engine` if you just want native optimizations without the benchmark command.
+Install the combined JAR on its own, or install the standalone engine with the optional benchmark tester.
+
+## Client startup without a display
+
+On Linux with Mesa software OpenGL, set `SDL_VIDEODRIVER=offscreen` and `LIBGL_ALWAYS_SOFTWARE=1` in the environment of the regular Fabric client launch. Use Java 25, the Minecraft 26.4 client libraries and assets, and the combined mcRust JAR. Use the same Java preview and native-access flags as the regular client.
+
+The 0.3.0 startup check used this setup to reach the title screen, open Minecraft Options and mcRust Settings, and test the packaged Rust culling bridge inside the running client. It did not benchmark gameplay.
 
 ## CI/CD
 

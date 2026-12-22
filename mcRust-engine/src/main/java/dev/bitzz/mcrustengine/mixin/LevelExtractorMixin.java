@@ -1,6 +1,7 @@
 package dev.bitzz.mcrustengine.mixin;
 
 import dev.bitzz.mcrustengine.optimization.FrameEntityCuller;
+import dev.bitzz.pacing.RenderOptions;
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -35,6 +36,7 @@ public abstract class LevelExtractorMixin {
     @Inject(method = "extractVisibleEntities", at = @At("HEAD"))
     private void mcRust$buildBatch(Camera camera, Frustum frustum, DeltaTracker deltaTracker,
                                    LevelRenderState levelRenderState, CallbackInfo ci) {
+        if (!RenderOptions.culling()) return;
         try {
             FrameEntityCuller.buildBatch(level, frustum, deltaTracker,
                     this.levelRenderer.entityRenderDispatcher());
@@ -46,6 +48,7 @@ public abstract class LevelExtractorMixin {
             at = @At("HEAD"), cancellable = true)
     private void mcRust$batchCull(Entity entity, Frustum frustum, double dx, double dy, double dz,
                                   float partialTick, long fadeInMillis, CallbackInfoReturnable<Boolean> cir) {
+        if (!RenderOptions.culling()) return;
         try {
             if (FrameEntityCuller.isDefinitelyOutside(entity, frustum, this.minecraft, partialTick)) {
                 cir.setReturnValue(false);
