@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Optional Mod Menu configuration screen for the render FPS limit.
+
 ### Fixed
 - Use a string for the contact email so Fabric Loader can discover all mcRust variants.
 

@@ -48,14 +48,23 @@ public final class RenderOptions implements ClientModInitializer {
 
     private static int save(FabricClientCommandSource source, String value) {
         try {
-            Files.createDirectories(FILE.getParent());
-            Files.writeString(FILE, value);
-            limit = parse(value);
+            setLimit(value);
             return report(source);
         } catch (IOException e) {
             source.sendError(Component.literal("Could not save " + FILE));
             return 0;
         }
+    }
+
+    static void setLimit(String value) throws IOException {
+        int parsed = parse(value);
+        Files.createDirectories(FILE.getParent());
+        Files.writeString(FILE, value);
+        limit = parsed;
+    }
+
+    static String configuredValue() {
+        return limit < 0 ? "off" : limit == 0 ? "auto" : Integer.toString(limit);
     }
 
     private static int report(FabricClientCommandSource source) {

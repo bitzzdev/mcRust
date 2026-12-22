@@ -13,6 +13,7 @@
   "icon": "assets/mcrust/icon.png",
   "environment": "*",
   "entrypoints": {
+    "modmenu": ["dev.bitzz.pacing.McRustModMenu"],
     "client": ["dev.bitzz.pacing.RenderOptions"],
     "main": [
       "dev.bitzz.mcrustengine.CoreInitializer"

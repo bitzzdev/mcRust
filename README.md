@@ -11,6 +11,7 @@ mcRust brings native execution speeds to the standard Fabric modding ecosystem w
 Set **Max Framerate** to **Unlimited** and turn **VSync** off. During focused gameplay, mcRust skips rendering between refresh deadlines while the client continues processing events, mouse movement, and scheduled ticks. It checks the active display mode once a second. Menus, background windows, unknown refresh rates in auto mode, and explicit frame limits use vanilla rendering.
 
 Run `/mcrust renderfps` to check the saved setting.
+With Mod Menu installed, open Mods, select mcRust or mcRust Engine, and choose Configure to edit the same render limit.
 
 | Command | Effect |
 | --- | --- |

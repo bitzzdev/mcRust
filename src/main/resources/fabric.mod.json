@@ -15,6 +15,7 @@
   "icon": "assets/mcrust/icon.png",
   "environment": "*",
   "entrypoints": {
+    "modmenu": ["dev.bitzz.pacing.McRustModMenu"],
     "main": [
       "dev.bitzz.mcrust.McRust"
     ],
