@@ -3,7 +3,6 @@ package dev.bitzz.pacing.mixin;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.mojang.blaze3d.platform.VideoMode;
 import dev.bitzz.pacing.FramePacer;
-import dev.bitzz.pacing.LoopStats;
 import dev.bitzz.pacing.RenderOptions;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
@@ -12,7 +11,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(Minecraft.class)
-public abstract class MinecraftMixin implements LoopStats {
+public abstract class MinecraftMixin {
     @Unique private final FramePacer mcRust$pacer = new FramePacer();
     @Unique private long mcRust$lastProbe;
     @Unique private boolean mcRust$probed;
@@ -40,8 +39,4 @@ public abstract class MinecraftMixin implements LoopStats {
         return mcRust$pacer.shouldRender(now, FramePacer.target(mcRust$hz, RenderOptions.limit()));
     }
 
-    @Override
-    public int mcRust$loopFps() {
-        return mcRust$pacer.loopFps();
-    }
 }

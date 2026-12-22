@@ -3,15 +3,10 @@ package dev.bitzz.pacing;
 /** Main-thread clock. No sleeps or changes to Minecraft's tick timer. */
 public final class FramePacer {
     private static final long SECOND = 1_000_000_000L;
-    private long period, deadline, sampleStart;
-    private int loops, loopFps;
+    private long period, deadline;
 
     public void reset() {
-        period = loops = loopFps = 0;
-    }
-
-    public int loopFps() {
-        return loopFps;
+        period = 0;
     }
 
     public static float target(float hz, int cap) {
@@ -27,17 +22,9 @@ public final class FramePacer {
         }
         long interval = Math.round(SECOND / (double) hz);
         if (interval != period) {
-            reset();
             period = interval;
-            deadline = sampleStart = now;
+            deadline = now;
         }
-        long elapsed = now - sampleStart;
-        if (elapsed >= SECOND) {
-            loopFps = (int) Math.round(loops * (double) SECOND / elapsed);
-            loops = 0;
-            sampleStart = now;
-        }
-        loops++;
         long late = now - deadline;
         if (late < 0) return false;
         // Preserve phase through jitter, discard missed frames after a stall.

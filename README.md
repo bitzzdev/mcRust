@@ -21,7 +21,7 @@ With Mod Menu installed, open Mods, select mcRust or mcRust Engine, and choose C
 
 Changes apply immediately and persist in `config/mcrust/client.properties`. An existing `renderfps.txt` is read on first use. A numeric limit still works if Minecraft cannot detect the display mode. Minecraft 26.4 uses the main render target for presentation even without shader packs. The legacy `fboEnable` setting has no effect.
 
-The F3 FPS entry leads with **loop FPS** while pacing is active and shows rendered FPS alongside it. Loop FPS counts client-loop iterations, including iterations that skip rendering. Benchmarks continue to measure rendered frames.
+F3 shows rendered FPS and an estimated capacity during gameplay. Capacity uses the slower of the recent CPU render and GPU frame times, excluding frame pacing and display presentation waits. The estimate depends on the current scene and does not include all game simulation work. F3 shows capacity unavailable while timing samples are missing or stale.
 
 The uncapped loop can increase CPU usage. Use a manual frame limit or VSync to disable pacing.
 

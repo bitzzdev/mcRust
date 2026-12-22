@@ -16,7 +16,7 @@ class FramePacerTest {
     }
 
     @Test
-    void separatesLoopRateFromRenderRate() {
+    void pacesRenderDeadlinesAcrossRefreshRates() {
         for (float hz : new float[]{59.94f, 60, 144, 240}) {
             clock.reset();
             int renders = 0;
@@ -24,19 +24,17 @@ class FramePacerTest {
                 if (clock.shouldRender(ms * 1_000_000, hz)) renders++;
             }
             assertEquals(hz * 10, renders, 1);
-            assertEquals(1000, clock.loopFps());
         }
     }
 
     @Test
-    void aManualRenderCapDoesNotCapTheMeasuredLoopRate() {
+    void manualRenderCapSkipsFramesAtAHigherLoopRate() {
         int renders = 0;
         float target = FramePacer.target(144, 60);
         for (long iteration = 0; iteration < 480; iteration++) {
             if (clock.shouldRender(iteration * 1_000_000_000L / 120, target)) renders++;
         }
         assertEquals(240, renders, 1);
-        assertEquals(120, clock.loopFps());
     }
 
     @Test
