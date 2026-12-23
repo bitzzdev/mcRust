@@ -27,11 +27,13 @@ The uncapped loop can increase CPU usage. Use a manual frame limit or VSync to d
 
 ## Rendering optimizations
 
+- **Rust section visibility** computes occlusion connections during chunk compilation. Minecraft handles sparse and solid sections and falls back to its own resolver if the native symbol is unavailable. Set `-Dmcrust.disableNativeSectionVisibility=true` to compare against the Java path.
+
 - **Rust entity culling** controls the batched frustum pre-pass. Vanilla handles the remaining visibility checks and serves as the fallback when the native library is unavailable.
 - **Experimental chunk mesher** is covered by Rust and Java bridge tests. Minecraft still uses its regular terrain mesh builder.
 - **Entity shadow distance** limits vanilla entity shadows to 4–16 blocks. The default of 16 preserves vanilla behavior. Near shadows, terrain textures, and entity models keep their existing quality. Minecraft's own Mipmap Levels setting remains in Video Settings.
 
-Install either the combined JAR or the standalone engine. The benchmark tester is optional alongside the standalone engine.
+Install one engine variant. Choose the combined `mcRust` JAR on its own or `mcRust-engine` with the optional `mcRust-tester` JAR. Remove an older engine variant from your mods folder when switching.
 
 ## Two Separate Mod JARs
 
@@ -39,8 +41,8 @@ mcRust ships as two independent Fabric mods:
 
 | JAR | Purpose |
 |---|---|
-| `mcRust-engine-0.3.0.jar` | Native engine: Panama FFM bridge, batched entity culling, rendering settings |
-| `mcRust-tester-0.3.0.jar` | Benchmark client: `/mcrust benchmark` commands for timed FPS testing with per-tick sampling |
+| `mcRust-engine-0.4.0.jar` | Native engine: Panama FFM bridge, batched entity culling, rendering settings |
+| `mcRust-tester-0.4.0.jar` | Benchmark client: `/mcrust benchmark` commands for timed FPS testing with per-tick sampling |
 
 Install both for full functionality, or install only `mcRust-engine` if you just want native optimizations without the benchmark command.
 

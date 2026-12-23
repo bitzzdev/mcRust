@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0]
+
+### Added
+- Resolve nontrivial chunk section face connectivity in the bundled Rust library.
+
+### Fixed
+- Declare the conflict between the combined and standalone engine JARs so Fabric reports it before loading mixins.
+
 ### Changed
 - Show estimated frame capacity and rendered FPS in F3.
 

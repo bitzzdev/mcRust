@@ -95,6 +95,7 @@ public class NativeBridge {
                 }
 
                 apiVersion = (int) handleGetVersion.invokeExact();
+                dev.bitzz.pacing.NativeSectionVisibility.bind(linker, lookup);
                 available = true;
             } else {
                 McRust.LOGGER.warn("Native symbols not located in loaded library.");

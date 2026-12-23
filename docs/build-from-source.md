@@ -44,9 +44,9 @@ The build produces these JARs.
 
 | JAR | Location | Purpose |
 |---|---|---|
-| `mcRust-0.3.0.jar` | `build/libs/` | Combined engine and benchmark client |
-| `mcRust-engine-0.3.0.jar` | `mcRust-engine/build/libs/` | Native engine: Panama FFM bridge, batched entity culling, rendering settings |
-| `mcRust-tester-0.3.0.jar` | `mcRust-tester/build/libs/` | Benchmark client: `/mcrust benchmark` commands |
+| `mcRust-0.4.0.jar` | `build/libs/` | Combined engine and benchmark client |
+| `mcRust-engine-0.4.0.jar` | `mcRust-engine/build/libs/` | Native engine: Panama FFM bridge, batched entity culling, rendering settings |
+| `mcRust-tester-0.4.0.jar` | `mcRust-tester/build/libs/` | Benchmark client: `/mcrust benchmark` commands |
 
 Install the combined JAR on its own, or install the standalone engine with the optional benchmark tester.
 

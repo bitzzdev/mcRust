@@ -77,3 +77,13 @@ pub extern "C" fn mcrust_vec3_dot(x1: f32, y1: f32, z1: f32, x2: f32, y2: f32, z
     let v2 = Vec3::new(x2, y2, z2);
     v1.dot(v2)
 }
+
+/// # Safety
+/// `opaque` must point to 64 readable, aligned u64 words in native byte order.
+#[no_mangle]
+pub unsafe extern "C" fn mcrust_section_visibility(opaque: *const [u64; 64]) -> i64 {
+    match opaque.as_ref() {
+        Some(words) => crate::occlusion::connected_faces(words) as i64,
+        None => -1,
+    }
+}

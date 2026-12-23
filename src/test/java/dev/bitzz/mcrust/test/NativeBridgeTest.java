@@ -92,4 +92,37 @@ public class NativeBridgeTest {
             assertEquals(i % 2 == 0 ? 1 : 0, bit, "Bit for box index " + i + " must match expected visibility");
         }
     }
+
+    @Test
+    void rustSectionVisibilityMatchesVanilla() {
+        var random = new java.util.Random(264);
+        for (int sample = 0; sample < 48; sample++) {
+            var graph = new net.minecraft.client.renderer.chunk.VisGraph();
+            var opaque = new java.util.BitSet(4096);
+            for (int index = 0; index < 4096; index++) {
+                int x = index & 15;
+                int y = index >> 8;
+                int z = (index >> 4) & 15;
+                boolean solid = sample < 3 ? switch (sample) {
+                    case 0 -> x == 7;
+                    case 1 -> y == 7;
+                    default -> z == 7;
+                } : random.nextInt(16) <= (sample % 14 + 1);
+                if (solid) {
+                    opaque.set(index);
+                    graph.setOpaque(new net.minecraft.core.BlockPos(x, y, z));
+                }
+            }
+            long mask = dev.bitzz.pacing.NativeSectionVisibility.resolve(opaque);
+            assertTrue(mask >= 0, "Native section visibility must be linked");
+            var expected = graph.resolve();
+            for (var from : net.minecraft.core.Direction.values()) {
+                for (var to : net.minecraft.core.Direction.values()) {
+                    boolean visible = (mask & (1L << (from.ordinal() + 6 * to.ordinal()))) != 0;
+                    assertEquals(expected.visibilityBetween(from, to), visible,
+                            "Section " + sample + " " + from + " → " + to);
+                }
+            }
+        }
+    }
 }
