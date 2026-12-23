@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Skip interior flood-fill starting points and stop section traversal as soon as every face is connected.
+
 ## [0.4.0]
 
 ### Added
